@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Will You Be My Valentine?</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+#yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+#noBtn{
+    background:gray;
+    color:white;
+    position:absolute;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>❤️ Will You Be My Valentine? ❤️</h1>
+
+    <button id="yesBtn" onclick="goToLovePage()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveButton()">No 😢</button>
+</div>
+
+<script>
+let tries = 0;
+
+function moveButton(){
+    tries++;
+
+    if(tries >= 3){
+        document.getElementById("noBtn").style.display = "none";
+        return;
+    }
+
+    let x = Math.random() * 500;
+    let y = Math.random() * 300;
+
+    document.getElementById("noBtn").style.left = x + "px";
+    document.getElementById("noBtn").style.top = y + "px";
+}
+
+function goToLovePage(){
+    window.location.href = "VALENTINE2.html";
+}
+</script>
+
+</body>
+</html>
